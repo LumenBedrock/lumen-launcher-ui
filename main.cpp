@@ -35,13 +35,13 @@
 #include <QObject>
 #include <QCoreApplication>
 #include <QtConcurrent>
-#include "gamepad.h"
-#ifdef LAUNCHER_ENABLE_GLFW
 #include <QTimer>
 #include <QQuickWindow>
 #include <QMouseEvent>
 #include <QProcess>
 #include <QIcon>
+#include "gamepad.h"
+#ifdef LAUNCHER_ENABLE_GLFW
 #include <QKeyEvent>
 #include <QWindow>
 #include <GLFW/glfw3.h>
@@ -212,7 +212,12 @@ int main(int argc, char *argv[])
 #ifdef LAUNCHER_CHANGE_LOG
     engine.rootContext()->setContextProperty("LAUNCHER_CHANGE_LOG", QVariant(QString(LAUNCHER_CHANGE_LOG) + "\n" + license.replace("\n", "<br/>")));
 #else
-    engine.rootContext()->setContextProperty("LAUNCHER_CHANGE_LOG", QVariant(QString("Lumen Launcher is a modified version of the Minecraft Linux Launcher (minecraft-linux, maintained by ChristopherHX and contributors) and is free software under the GNU GPL v3. Source: github.com/minecraft-linux/mcpelauncher-ui-manifest<br/><br/>The game engine comes from the flatpak io.mrarm.mcpelauncher; Lumen keeps your game, worlds and settings in ~/Lumen.<br/><br/>") + license.replace("\n", "<br/>")));
+#ifdef __APPLE__
+    const auto engineInfo = QStringLiteral("Lumen uses the upstream Minecraft Bedrock Launcher for macOS as its game engine. The in-game Lumen mod requires a separate macOS build.");
+#else
+    const auto engineInfo = QStringLiteral("The game engine comes from the flatpak io.mrarm.mcpelauncher; Lumen keeps your game, worlds and settings in ~/Lumen.");
+#endif
+    engine.rootContext()->setContextProperty("LAUNCHER_CHANGE_LOG", QVariant(QString("Lumen Launcher is a modified version of the Minecraft Linux Launcher (minecraft-linux, maintained by ChristopherHX and contributors) and is free software under the GNU GPL v3. Source: github.com/minecraft-linux/mcpelauncher-ui-manifest<br/><br/>") + engineInfo + "<br/><br/>" + license.replace("\n", "<br/>")));
 #endif
 #ifdef LAUNCHER_ENABLE_GOOGLE_PLAY_LICENCE_CHECK
     engine.rootContext()->setContextProperty("LAUNCHER_ENABLE_GOOGLE_PLAY_LICENCE_CHECK", QVariant(true));
